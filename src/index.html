@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#dff1ff">
+  <title>AqlPlus — цифровая библиотека</title>
+  <link rel="stylesheet" href="styles.css">
+  <script>
+    try {
+      var savedTheme = localStorage.getItem("aqlplus.theme");
+      var theme = savedTheme || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0f172a" : "#dff1ff";
+    } catch (error) {}
+  </script>
+  <script src="paymentService.js" defer></script>
+  <script src="reader.js" defer></script>
+  <script src="main.js" defer></script>
+</head>
+<body>
+  <div id="splash" class="splash" role="status" aria-live="polite">
+    <div class="splash__card">
+      <div class="splash__mark">
+        <svg class="splash__ring" viewBox="0 0 120 120" aria-hidden="true">
+          <circle class="splash__track" cx="60" cy="60" r="54"></circle>
+          <circle class="splash__arc" cx="60" cy="60" r="54"></circle>
+        </svg>
+        <div class="logo logo--large" aria-hidden="true">A<span>+</span></div>
+      </div>
+      <p class="splash__name">AqlPlus</p>
+      <p id="splash-status" class="splash__status">Открываем библиотеку…</p>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="header__inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">A<span>+</span></div>
+        <div>
+          <p class="brand__name">AqlPlus</p>
+          <p id="sync-status" class="brand__tagline" aria-live="polite">Библиотека студента</p>
+        </div>
+      </div>
+      <div class="header__actions">
+        <button id="theme-button" class="button" type="button">Тёмная</button>
+        <button id="refresh-button" class="button button--primary" type="button" aria-label="Обновить библиотеку">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"></path></svg>
+          <span id="refresh-label">Обновить</span>
+        </button>
+        <button id="admin-button" class="button" type="button">Админ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="intro">
+      <h1>Учебные материалы в одном месте</h1>
+      <p>Ищите по предмету и названию, читайте PDF и текст, скачивайте документы и архивы. Платные материалы открываются после оплаты.</p>
+    </section>
+
+    <section class="toolbar panel" aria-label="Поиск">
+      <label class="search">
+        <span class="visually-hidden">Поиск материала</span>
+        <svg class="icon search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path></svg>
+        <input id="search-input" type="search" placeholder="Название, автор, предмет или описание" autocomplete="off">
+      </label>
+    </section>
+
+    <div class="layout">
+      <aside class="filters panel" aria-label="Фильтры">
+        <div class="filters__group">
+          <p class="filters__label">Доступ</p>
+          <div class="chips" role="group" aria-label="Тип доступа">
+            <button class="chip" type="button" data-access="all" aria-pressed="true">Все</button>
+            <button class="chip" type="button" data-access="free" aria-pressed="false">Бесплатные</button>
+            <button class="chip" type="button" data-access="paid" aria-pressed="false">Платные</button>
+            <button class="chip" type="button" data-access="purchased" aria-pressed="false">Купленные</button>
+          </div>
+        </div>
+        <div class="filters__group">
+          <p class="filters__label">Полка</p>
+          <div class="chips" role="group" aria-label="Полка">
+            <button class="chip" type="button" data-view="all" aria-pressed="true">Все</button>
+            <button class="chip" type="button" data-view="downloaded" aria-pressed="false">Скачанные</button>
+            <button class="chip" type="button" data-view="favorites" aria-pressed="false">Избранное</button>
+          </div>
+        </div>
+        <label class="field">
+          <span>Предмет</span>
+          <select id="subject-select"></select>
+        </label>
+        <label class="field">
+          <span>Категория</span>
+          <select id="category-select"></select>
+        </label>
+        <label class="field">
+          <span>Формат</span>
+          <select id="extension-select"></select>
+        </label>
+        <div class="adder">
+          <label class="field">
+            <span>Новый предмет</span>
+            <input id="subject-add" maxlength="40" placeholder="Например, Социология">
+          </label>
+          <button id="subject-add-button" class="button" type="button">Добавить предмет</button>
+        </div>
+        <div class="adder">
+          <label class="field">
+            <span>Новая категория</span>
+            <input id="category-add" maxlength="40" placeholder="Например, Методички">
+          </label>
+          <button id="category-add-button" class="button" type="button">Добавить категорию</button>
+        </div>
+        <button id="reset-filters" class="button" type="button">Сбросить фильтры</button>
+      </aside>
+
+      <div class="layout__content">
+        <section id="admin-panel" class="admin panel" aria-labelledby="admin-title" hidden>
+          <div class="panel__head">
+            <div>
+              <h2 id="admin-title">Добавить материал</h2>
+              <p class="muted">Файл попадёт в общий каталог. Новые предметы и категории сохраняются на этом устройстве и уезжают вместе с материалом.</p>
+            </div>
+            <button id="admin-exit" class="button" type="button">Выйти</button>
+          </div>
+          <form id="book-form" class="form">
+            <label class="field field--wide"><span>Токен GitHub *</span><input name="token" type="password" required autocomplete="off"></label>
+            <label class="field field--wide"><span>Файл до 25 МБ *</span><input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,.rar,.7z,.tar,.gz" required></label>
+            <label class="field field--wide"><span>Обложка, до 180 КБ</span><input name="cover" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"></label>
+            <label class="field field--wide"><span>Название *</span><input name="title" required maxlength="70"></label>
+            <label class="field"><span>Автор</span><input name="author" maxlength="35"></label>
+            <label class="field"><span>Предмет</span><input name="subject" maxlength="40" list="subject-list"></label>
+            <label class="field"><span>Категория</span><input name="category" maxlength="40" list="category-list"></label>
+            <label class="field field--wide"><span>Описание</span><textarea name="description" maxlength="600" rows="3"></textarea></label>
+            <label class="field"><span>Цена, TJS</span><input name="price" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0 — бесплатно"></label>
+            <label class="field"><span>Номер по порядку</span><input name="number" type="number" min="0" max="999" step="1" inputmode="numeric"></label>
+            <label class="field"><span>Год</span><input name="year" type="number" min="1000" max="2100" step="1" inputmode="numeric"></label>
+            <datalist id="subject-list"></datalist>
+            <datalist id="category-list"></datalist>
+            <div class="field--wide form__inline">
+              <button id="form-add-subject" class="button" type="button">В список предметов</button>
+              <button id="form-add-category" class="button" type="button">В список категорий</button>
+            </div>
+            <p id="form-status" class="form__status field--wide" role="status" hidden></p>
+            <div class="field--wide"><button id="publish-button" class="button button--primary" type="submit">Опубликовать</button></div>
+          </form>
+        </section>
+
+        <p id="result-count" class="counter" aria-live="polite"></p>
+        <div id="library"></div>
+        <div id="empty-state" class="empty panel" hidden>
+          <p id="empty-text">Ничего не найдено.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="banner" class="banner" role="status" aria-live="polite" hidden>
+    <span id="banner-text" class="banner__text"></span>
+    <button id="banner-close" class="banner__close" type="button" aria-label="Закрыть уведомление">×</button>
+  </div>
+
+  <dialog id="reader" class="reader" aria-labelledby="reader-title">
+    <div class="reader__bar">
+      <button id="reader-close" class="button" type="button">← Назад</button>
+      <p id="reader-title" class="reader__title"></p>
+      <div class="reader__tools">
+        <span id="reader-page" class="counter" aria-live="polite"></span>
+        <button id="reader-zoom-out" class="button" type="button" aria-label="Уменьшить">−</button>
+        <button id="reader-zoom-in" class="button" type="button" aria-label="Увеличить">+</button>
+      </div>
+    </div>
+    <div id="reader-pages" class="reader__pages" tabindex="0"></div>
+  </dialog>
+
+  <dialog id="login-dialog" class="dialog" aria-labelledby="login-title">
+    <form id="login-form" class="dialog__body">
+      <h2 id="login-title">Вход администратора</h2>
+      <label class="field"><span>Пароль</span><input id="login-password" type="password" required autocomplete="current-password"></label>
+      <p id="login-error" class="form__error" role="alert" hidden></p>
+      <div class="dialog__actions">
+        <button id="login-cancel" class="button" type="button">Отмена</button>
+        <button id="login-submit" class="button button--primary" type="submit">Войти</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="confirm-dialog" class="dialog" aria-labelledby="confirm-title">
+    <div class="dialog__body">
+      <h2 id="confirm-title">Удалить материал?</h2>
+      <p id="confirm-text" class="muted"></p>
+      <div class="dialog__actions">
+        <button id="confirm-cancel" class="button" type="button">Отмена</button>
+        <button id="confirm-accept" class="button button--danger" type="button">Удалить</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="pay-dialog" class="dialog dialog--wide" aria-labelledby="pay-title">
+    <form id="pay-form" class="dialog__body">
+      <h2 id="pay-title">Способ оплаты</h2>
+      <p id="pay-summary"></p>
+      <p class="muted">Режим проверки интерфейса: деньги не списываются, пока в paymentService.js не подключён API банка.</p>
+      <div id="pay-methods" class="pay-methods" role="radiogroup" aria-label="Способы оплаты"></div>
+      <p id="pay-status" class="form__status" role="status" hidden></p>
+      <div class="dialog__actions">
+        <button id="pay-cancel" class="button" type="button">Отмена</button>
+        <button id="pay-submit" class="button button--primary" type="submit">Подтвердить оплату</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="archive-dialog" class="dialog dialog--wide" aria-labelledby="archive-title">
+    <div class="dialog__body">
+      <h2 id="archive-title">Архив</h2>
+      <p id="archive-hint" class="muted"></p>
+      <ul id="archive-list" class="archive-list"></ul>
+      <div class="dialog__actions">
+        <button id="archive-close" class="button" type="button">Закрыть</button>
+        <button id="archive-save" class="button" type="button">Скачать архив</button>
+        <button id="archive-extract" class="button button--primary" type="button">Распаковать</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="text-dialog" class="dialog dialog--wide" aria-labelledby="text-title">
+    <div class="dialog__body">
+      <h2 id="text-title">Текст</h2>
+      <pre id="text-body" class="text-view"></pre>
+      <div class="dialog__actions">
+        <button id="text-close" class="button" type="button">Закрыть</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
