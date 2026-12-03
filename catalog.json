@@ -16,6 +16,23 @@
       "subject": "Разное",
       "title": "dd",
       "year": null
+    },
+    {
+      "addedAt": 1796283310,
+      "author": "",
+      "category": "Китобҳои дарсӣ",
+      "cover": "",
+      "description": "",
+      "extension": "pdf",
+      "id": "books/Дигар/АД.pdf",
+      "number": null,
+      "path": "books/Дигар/АД.pdf",
+      "price": 5.0,
+      "sha": "a42d060382805397dd8bd7405ca8e080d26cd897",
+      "size": 815213,
+      "subject": "Дигар",
+      "title": "АД",
+      "year": null
     }
   ]
 }
