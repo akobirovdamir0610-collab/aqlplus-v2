@@ -1,0 +1,21 @@
+{
+  "books": [
+    {
+      "addedAt": 1796280220,
+      "author": "",
+      "category": "Учебники",
+      "cover": "",
+      "description": "",
+      "extension": "pdf",
+      "id": "books/Разное/dd.pdf",
+      "number": null,
+      "path": "books/Разное/dd.pdf",
+      "price": 0.0,
+      "sha": "a42d060382805397dd8bd7405ca8e080d26cd897",
+      "size": 815213,
+      "subject": "Разное",
+      "title": "dd",
+      "year": null
+    }
+  ]
+}
