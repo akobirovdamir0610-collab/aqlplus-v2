@@ -3,5 +3,9 @@
   "identifier": "default",
   "description": "Права главного окна AqlPlus",
   "windows": ["main"],
+<<<<<<< HEAD
   "permissions": ["core:default", "dialog:allow-open"]
+=======
+  "permissions": ["core:default"]
+>>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 }

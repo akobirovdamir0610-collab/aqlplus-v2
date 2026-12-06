@@ -1,14 +1,24 @@
+<<<<<<< HEAD
 # Rust / Tauri build output
 /src-tauri/target/
 /src-tauri/gen/android/.gradle/
 /src-tauri/gen/android/**/build/
 
 # Android signing material and local secrets
+=======
+﻿target/
+node_modules/
+dist/
+build/
+materials_sorted/
+*.log
+>>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 *.keystore
 *.jks
 keystore.properties
 .env
 .env.*
+<<<<<<< HEAD
 !.env.example
 
 # Editor / OS files
@@ -16,3 +26,20 @@ keystore.properties
 Thumbs.db
 .vscode/
 .idea/
+=======
+*.mp4
+*.mkv
+*.avi
+*.mov
+*.wmv
+*.flv
+*.m4v
+*.3gp
+*.zip
+*.rar
+*.7z
+*.tar
+*.gz
+*.bz2
+*.xz
+>>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988

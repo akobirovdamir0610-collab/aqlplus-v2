@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Р—Р°РїСѓСЃРє AqlPlus 1.2
 
 ## 1. Р РµРїРѕР·РёС‚РѕСЂРёР№
@@ -21,19 +22,42 @@
 ## 3. РџРѕРґРіРѕС‚РѕРІРєР° РєРѕРјРїСЊСЋС‚РµСЂР°
 
 РќСѓР¶РЅС‹ Rust (СЃРІРµР¶РёР№ stable) Рё Tauri CLI 2:
+=======
+# Запуск AqlPlus 1.2
+
+## 1. Репозиторий
+
+Программа настроена на `damirakobirov12-commits/aqlplus-catalog`, ветка `main`.
+`catalog.json` она обновляет сама при публикации и удалении; GitHub Action для этого не нужен.
+
+## 2. Добавление книг
+
+Админ → пароль → токен GitHub → PDF и название → «Опубликовать книгу» (до 25 МБ).
+Токен: только репозиторий `aqlplus-catalog`, право **Contents: Read and write**.
+Файлы, загруженные вручную через сайт GitHub, в каталог сами не попадают.
+
+## 3. Подготовка компьютера
+
+Нужны Rust (свежий stable) и Tauri CLI 2:
+>>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 
 ```bash
 rustup update stable
 cargo install tauri-cli --version "^2" --locked
 ```
 
+<<<<<<< HEAD
 Windows: Microsoft C++ Build Tools Рё WebView2. macOS: Xcode Command Line Tools. Debian/Ubuntu:
+=======
+Windows: Microsoft C++ Build Tools и WebView2. macOS: Xcode Command Line Tools. Debian/Ubuntu:
+>>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 
 ```bash
 sudo apt update
 sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
 ```
 
+<<<<<<< HEAD
 РРєРѕРЅРєРё Рё PDF.js СѓР¶Рµ РЅР°С…РѕРґСЏС‚СЃСЏ РІ РїСЂРѕРµРєС‚Рµ. Р‘РёР±Р»РёРѕС‚РµРєР° Р·Р°РіСЂСѓР¶Р°РµС‚СЃСЏ РёР· `catalog.json` РІ GitHub; РґРµРјРѕРЅСЃС‚СЂР°С†РёРѕРЅРЅС‹Рµ РІСЃС‚СЂРѕРµРЅРЅС‹Рµ РєРЅРёРіРё СѓРґР°Р»РµРЅС‹.
 
 Р”Р»СЏ С‡С‚РµРЅРёСЏ РІРЅСѓС‚СЂРё РїСЂРѕРіСЂР°РјРјС‹ РІ `src/vendor/pdfjs/` Р»РµР¶РёС‚ PDF.js (Р»РёС†РµРЅР·РёСЏ Apache 2.0). Р­С‚Р° РїР°РїРєР° РѕР±СЏР·Р°С‚РµР»СЊРЅР°.
@@ -43,15 +67,34 @@ sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev
 ```bash
 cd src-tauri
 cargo update
+=======
+PDF и иконки уже есть в архиве. Три встроенные книги пока содержат по одной строке на английском:
+замените файлы в `src-tauri/resources/` настоящими с теми же именами. Заново создать заглушки:
+`bash scripts/make-pdfs.sh` или в PowerShell `./scripts/make-pdfs.ps1`.
+
+Для чтения внутри программы в `src/vendor/pdfjs/` лежит PDF.js (лицензия Apache 2.0). Эта папка обязательна.
+
+## 4. Сборка: ПК
+
+```bash
+>>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 cargo tauri dev
 cargo tauri build
 ```
 
+<<<<<<< HEAD
 РЈСЃС‚Р°РЅРѕРІС‰РёРєРё РїРѕСЏРІСЏС‚СЃСЏ РІ `src-tauri/target/release/bundle/`. РљР°Р¶РґСѓСЋ РїР»Р°С‚С„РѕСЂРјСѓ СЃРѕР±РёСЂР°СЋС‚ РЅР° РЅРµР№ СЃР°РјРѕР№.
 
 ### Android
 
 РќСѓР¶РЅС‹ Android Studio, SDK, Platform-Tools, Build-Tools, Command-line Tools, NDK Рё РїРµСЂРµРјРµРЅРЅС‹Рµ `JAVA_HOME`, `ANDROID_HOME`, `NDK_HOME`.
+=======
+Установщики появятся в `src-tauri/target/release/bundle/`. Каждую платформу собирают на ней самой.
+
+### Android
+
+Нужны Android Studio, SDK, Platform-Tools, Build-Tools, Command-line Tools, NDK и переменные `JAVA_HOME`, `ANDROID_HOME`, `NDK_HOME`.
+>>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 
 ```bash
 rustup target add aarch64-linux-android armv7-linux-androideabi i686-linux-android x86_64-linux-android
@@ -61,6 +104,7 @@ cargo tauri android dev
 cargo tauri android build --apk
 ```
 
+<<<<<<< HEAD
 Р РµР»РёР·РЅС‹Р№ APK РїРµСЂРµРґ СѓСЃС‚Р°РЅРѕРІРєРѕР№ РЅСѓР¶РЅРѕ РїРѕРґРїРёСЃР°С‚СЊ СЃРІРѕРёРј РєР»СЋС‡РѕРј. Р”Р»СЏ РїСЂРѕРІРµСЂРєРё РїРѕРґРѕР№РґС‘С‚ `cargo tauri android build --apk --debug`.
 
 ## 5. РџР°СЂРѕР»СЊ Р°РґРјРёРЅРёСЃС‚СЂР°С‚РѕСЂР°
@@ -77,3 +121,30 @@ cargo tauri android build --apk
 4. В«РЎРєР°С‡Р°С‚СЊВ», Р·Р°С‚РµРј В«Р§РёС‚Р°С‚СЊВ» СЂР°Р±РѕС‚Р°РµС‚; РїРѕСЃР»Рµ РѕС‚РєР»СЋС‡РµРЅРёСЏ РёРЅС‚РµСЂРЅРµС‚Р° РєРЅРёРіР° РѕС‚РєСЂС‹РІР°РµС‚СЃСЏ.
 5. РћРїСѓР±Р»РёРєРѕРІР°РЅРЅС‹Рµ РјР°С‚РµСЂРёР°Р»С‹ СЃР°РјРё РїРѕСЏРІР»СЏСЋС‚СЃСЏ РЅР° РґСЂСѓРіРѕРј СѓСЃС‚СЂРѕР№СЃС‚РІРµ; MP4/M4V/WebM РІРѕСЃРїСЂРѕРёР·РІРѕРґСЏС‚СЃСЏ РѕРЅР»Р°Р№РЅ.
 6. Р’СЃС‘ С‚Рѕ Р¶Рµ РїСЂРѕРІРµСЂРµРЅРѕ РЅР° С‚РµР»РµС„РѕРЅРµ Android.
+=======
+Релизный APK перед установкой нужно подписать своим ключом. Для проверки подойдёт `cargo tauri android build --apk --debug`.
+
+## 5. Пароль администратора
+
+Порядок выбора: `AQLPLUS_ADMIN_PASSWORD` при запуске, затем при сборке, затем `aqlplus2026`.
+
+```bash
+AQLPLUS_ADMIN_PASSWORD='свой-пароль' cargo tauri build
+```
+
+```powershell
+$env:AQLPLUS_ADMIN_PASSWORD = 'свой-пароль'
+cargo tauri build
+```
+
+Пароль только скрывает панель. Изменить общую библиотеку без токена GitHub нельзя.
+
+## Чек-лист
+
+1. `cd src-tauri && cargo clippy --all-targets -- -D warnings` проходит без замечаний.
+2. После публикации в репозитории появились PDF в `books/` и запись в `catalog.json`.
+3. `cargo tauri dev`: книги стоят по предметам и номерам.
+4. «Скачать», затем «Читать» работает; после отключения интернета книга открывается.
+5. Опубликованная книга сама появляется на другом устройстве.
+6. Всё то же проверено на телефоне Android.
+>>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
