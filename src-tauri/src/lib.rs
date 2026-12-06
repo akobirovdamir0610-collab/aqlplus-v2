@@ -1,40 +1,25 @@
 use std::{
     collections::HashSet,
     fs,
-<<<<<<< HEAD
     io::{Read, Write},
-=======
-    io::Write,
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
     path::{Path, PathBuf},
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
 use base64::{engine::general_purpose::STANDARD, Engine};
-<<<<<<< HEAD
 use reqwest::{header, Body, StatusCode, Url};
 use futures_util::StreamExt;
-=======
-use reqwest::{header, StatusCode, Url};
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use sha1::{Digest, Sha1};
 use tauri::{ipc::Response, AppHandle, Emitter, Manager, State};
-<<<<<<< HEAD
 use tokio_util::io::ReaderStream;
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 use tokio::sync::Mutex;
 
 mod archive;
 
 /// Репозиторий библиотеки в формате `владелец/название`.
-<<<<<<< HEAD
 const REPOSITORY: &str = "akobirovdamir0610-collab/aqlplus-v2";
-=======
-const REPOSITORY: &str = "damirakobirov12-commits/aqlplus-catalog";
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 const BRANCH: &str = "main";
 const USER_AGENT: &str = "AqlPlus-Student-Library/1.0";
 const CACHE_FILE: &str = "skylib_catalog.json";
@@ -47,7 +32,6 @@ const ACCEPT_OBJECT: &str = "application/vnd.github.object+json";
 const RAW_CACHE_HOLD: Duration = Duration::from_secs(6 * 60);
 const EVENT_LIBRARY: &str = "aqlplus://library";
 const EVENT_PROGRESS: &str = "aqlplus://progress";
-<<<<<<< HEAD
 const EVENT_UPLOAD_PROGRESS: &str = "aqlplus://upload-progress";
 const EVENT_SYNC: &str = "aqlplus://sync";
 const SYNC_INTERVAL: Duration = Duration::from_secs(2 * 60);
@@ -55,14 +39,6 @@ const MIN_SYNC_GAP: Duration = Duration::from_secs(20);
 const MAX_BOOK_BYTES: u64 = 2 * 1024 * 1024 * 1024;
 const MAX_CONTENTS_UPLOAD_BYTES: u64 = 8 * 1024 * 1024;
 const RELEASE_TAG: &str = "aqlplus-library-assets";
-=======
-const EVENT_SYNC: &str = "aqlplus://sync";
-const SYNC_INTERVAL: Duration = Duration::from_secs(2 * 60);
-const MIN_SYNC_GAP: Duration = Duration::from_secs(20);
-const MAX_BOOK_BYTES: u64 = 100 * 1024 * 1024;
-const MAX_UPLOAD_BYTES: usize = 25 * 1024 * 1024;
-const DEFAULT_ADMIN_PASSWORD: &str = "aqlplus2026";
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 const MAX_ADMIN_FAILURES: u32 = 5;
 const ADMIN_COOLDOWN: Duration = Duration::from_secs(30);
 
@@ -80,11 +56,6 @@ struct Book {
     subject: String,
     category: String,
     description: String,
-<<<<<<< HEAD
-=======
-    /// Цена в TJS. Ноль означает бесплатный материал.
-    price: f64,
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
     extension: String,
     /// Обложка data URL. Пустая строка — обложки нет.
     cover: String,
@@ -98,15 +69,12 @@ struct Book {
     size: u64,
     /// Время добавления в репозиторий, секунды Unix.
     added_at: u64,
-<<<<<<< HEAD
     /// Прямая ссылка на GitHub Release Asset для больших файлов.
     #[serde(default)]
     download_url: Option<String>,
     /// ID Release Asset для корректного удаления через API.
     #[serde(default)]
     asset_id: Option<u64>,
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 }
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize, PartialEq)]
@@ -136,10 +104,6 @@ struct RemoteFile {
 struct BookView {
     #[serde(flatten)]
     book: Book,
-<<<<<<< HEAD
-=======
-    bundled: bool,
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
     downloaded: bool,
 }
 
@@ -157,7 +121,6 @@ struct SyncStatus {
     message: String,
 }
 
-<<<<<<< HEAD
 #[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 struct UploadProgress {
@@ -166,8 +129,6 @@ struct UploadProgress {
     percent: u8,
 }
 
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 #[derive(Debug, Default, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 struct BookDraft {
@@ -176,22 +137,13 @@ struct BookDraft {
     subject: String,
     category: String,
     description: String,
-<<<<<<< HEAD
-=======
-    price: f64,
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
     extension: String,
     /// Обложка data URL либо пустая строка.
     cover: String,
     year: Option<u16>,
     number: Option<u32>,
-<<<<<<< HEAD
     /// Абсолютный путь, полученный из системного диалога выбора файла.
     file_path: String,
-=======
-    /// Содержимое файла в Base64.
-    content: String,
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 }
 
 #[derive(Debug, Default)]
@@ -215,78 +167,16 @@ struct AppState {
 }
 
 // ---------------------------------------------------------------------------
-<<<<<<< HEAD
-=======
-// Встроенные книги
-// ---------------------------------------------------------------------------
-
-struct Bundled {
-    id: &'static str,
-    title: &'static str,
-    subject: &'static str,
-    year: u16,
-    bytes: &'static [u8],
-}
-
-/// PDF вшиты в программу и читаются без интернета на всех платформах.
-const BUNDLED: [Bundled; 3] = [
-    Bundled {
-        id: "bundled-higher-math",
-        title: "Введение в высшую математику и дискретные структуры",
-        subject: "Математика",
-        year: 2025,
-        bytes: include_bytes!("../resources/higher_math_intro.pdf"),
-    },
-    Bundled {
-        id: "bundled-microeconomics",
-        title: "Основы микроэкономики и финансов",
-        subject: "Экономика",
-        year: 2025,
-        bytes: include_bytes!("../resources/microeconomics_basics.pdf"),
-    },
-    Bundled {
-        id: "bundled-logic",
-        title: "Формальная логика и методология исследования",
-        subject: "Логика",
-        year: 2024,
-        bytes: include_bytes!("../resources/logic_methodology.pdf"),
-    },
-];
-
-fn bundled_view(item: &Bundled) -> BookView {
-    BookView {
-        book: Book {
-            id: item.id.to_string(),
-            title: item.title.to_string(),
-            author: "Учебная редакция AqlPlus".to_string(),
-            subject: item.subject.to_string(),
-            category: "Учебники".to_string(),
-            description: "Встроенный учебный материал, доступен без интернета.".to_string(),
-            extension: "pdf".to_string(),
-            year: Some(item.year),
-            size: item.bytes.len() as u64,
-            ..Book::default()
-        },
-        bundled: true,
-        downloaded: true,
-    }
-}
-
-// ---------------------------------------------------------------------------
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 // Проверки и разбор каталога
 // ---------------------------------------------------------------------------
 
 const ALLOWED_EXTENSIONS: &[&str] = &[
     "pdf", "doc", "docx", "xls", "xlsx", "ppt", "pptx", "txt", "zip", "rar", "7z", "tar", "gz",
-<<<<<<< HEAD
     "mp4", "m4v", "mov", "webm", "mkv", "avi", "wmv", "flv", "3gp", "mpeg", "mpg", "ts",
     "mp3", "m4a", "wav", "ogg", "flac", "aac", "opus", "aiff", "mid",
     "epub", "mobi", "azw3", "rtf", "odt", "ods", "odp", "csv", "json", "md", "html", "xml",
     "jpg", "jpeg", "png", "webp", "gif", "bmp", "tif", "tiff", "svg",
     "bz2", "xz", "zst",
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 ];
 
 fn allowed_extension(extension: &str) -> bool {
@@ -334,10 +224,7 @@ fn is_valid_book(book: &Book) -> bool {
         && book.sha.bytes().all(|byte| byte.is_ascii_hexdigit())
         && book.size > 0
         && book.size <= MAX_BOOK_BYTES
-<<<<<<< HEAD
         && book.download_url.as_deref().map_or(true, |url| url.starts_with("https://github.com/") || url.starts_with("https://objects.githubusercontent.com/") || url.starts_with("https://release-assets.githubusercontent.com/"))
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 }
 
 /// Записи другого формата пропускаются: остальные книги остаются доступными.
@@ -384,24 +271,10 @@ fn draft_extension(draft: &BookDraft) -> Result<String, String> {
     if allowed_extension(&extension) {
         Ok(extension)
     } else {
-<<<<<<< HEAD
         Err("Поддерживаются документы, архивы, видео, аудио, изображения и электронные книги популярных форматов".to_string())
     }
 }
 
-=======
-        Err("Поддерживаются PDF, DOC, DOCX, XLS, XLSX, PPT, PPTX, TXT, ZIP, RAR, 7Z, TAR и GZ".to_string())
-    }
-}
-
-fn draft_price(price: f64) -> Result<f64, String> {
-    if !price.is_finite() || !(0.0..=1_000_000.0).contains(&price) {
-        return Err("Укажите цену в TJS от 0 до 1 000 000. Ноль — бесплатный материал".to_string());
-    }
-    Ok((price * 100.0).round() / 100.0)
-}
-
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 fn draft_cover(cover: &str) -> Result<String, String> {
     let cover = cover.trim();
     if cover.is_empty() {
@@ -600,7 +473,6 @@ fn save_catalog(data_dir: &Path, catalog: &Catalog) -> Result<(), String> {
     fs::create_dir_all(data_dir).map_err(disk_error)?;
     let target = data_dir.join(CACHE_FILE);
     let temp = temp_path(&target);
-<<<<<<< HEAD
     let write_result = (|| {
         let mut file = fs::File::create(&temp).map_err(disk_error)?;
         file.write_all(&bytes).map_err(disk_error)?;
@@ -634,13 +506,6 @@ fn replace_file(temp: &Path, target: &Path) -> Result<(), String> {
             Err(disk_error(error))
         }
     }
-=======
-    let mut file = fs::File::create(&temp).map_err(disk_error)?;
-    file.write_all(&bytes).map_err(disk_error)?;
-    file.sync_all().map_err(disk_error)?;
-    drop(file);
-    fs::rename(&temp, &target).map_err(disk_error)
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 }
 
 /// Отсутствующий или повреждённый кеш заменяется пустым каталогом.
@@ -666,22 +531,10 @@ fn book_file(data_dir: &Path, book: &Book) -> PathBuf {
 }
 
 fn library_view(data_dir: &Path, catalog: &Catalog) -> Vec<BookView> {
-<<<<<<< HEAD
     catalog.books.iter().map(|book| BookView {
         book: book.clone(),
         downloaded: book_file(data_dir, book).is_file(),
     }).collect()
-=======
-    BUNDLED
-        .iter()
-        .map(bundled_view)
-        .chain(catalog.books.iter().map(|book| BookView {
-            book: book.clone(),
-            bundled: false,
-            downloaded: book_file(data_dir, book).is_file(),
-        }))
-        .collect()
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 }
 
 fn publish_library(app: &AppHandle, data_dir: &Path, catalog: &Catalog) -> Result<(), String> {
@@ -813,17 +666,12 @@ async fn download_to(
     book: &Book,
     temp: &Path,
 ) -> Result<(), String> {
-<<<<<<< HEAD
     let source_url = match book.download_url.as_deref() {
         Some(url) => Url::parse(url).map_err(|error| format!("Некорректная ссылка на файл: {error}"))?,
         None => raw_url(&book.path)?,
     };
     let mut response = client
         .get(source_url)
-=======
-    let mut response = client
-        .get(raw_url(&book.path)?)
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
         .send()
         .await
         .and_then(reqwest::Response::error_for_status)
@@ -831,7 +679,6 @@ async fn download_to(
     let mut file = fs::File::create(temp).map_err(disk_error)?;
     let mut received: u64 = 0;
     let mut reported: u64 = 0;
-<<<<<<< HEAD
     let mut hasher = Sha1::new();
     let mut prefix = Vec::with_capacity(5);
     hasher.update(format!("blob {}\0", book.size).as_bytes());
@@ -839,21 +686,13 @@ async fn download_to(
         if prefix.len() < 5 {
             let missing = 5 - prefix.len();
             prefix.extend_from_slice(&chunk[..chunk.len().min(missing)]);
-=======
-    while let Some(chunk) = response.chunk().await.map_err(network_error)? {
-        if book_extension(book) == "pdf" && received == 0 && !chunk.starts_with(b"%PDF") {
-            return Err("Файл на сервере не является PDF".to_string());
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
         }
         received += chunk.len() as u64;
         if received > book.size {
             break;
         }
         file.write_all(&chunk).map_err(disk_error)?;
-<<<<<<< HEAD
         hasher.update(&chunk);
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
         let percent = received * 100 / book.size;
         if percent > reported {
             reported = percent;
@@ -871,7 +710,6 @@ async fn download_to(
             "Книга ещё обновляется на сервере. Повторите через несколько минут".to_string(),
         );
     }
-<<<<<<< HEAD
     if book_extension(book) == "pdf" && !prefix.starts_with(b"%PDF") {
         return Err("Файл на сервере не является PDF".to_string());
     }
@@ -879,8 +717,6 @@ async fn download_to(
     if actual_sha != book.sha {
         return Err("Скачанный файл повреждён или не совпадает с каталогом GitHub".to_string());
     }
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
     file.sync_all().map_err(disk_error)
 }
 
@@ -906,26 +742,12 @@ async fn download(app: &AppHandle, state: &AppState, book: &Book) -> Result<(), 
 // Администратор
 // ---------------------------------------------------------------------------
 
-<<<<<<< HEAD
 /// Сохраняем существующий пароль администратора без изменения.
 /// Не зависит от переменных окружения и параметров сборки.
 const ADMIN_PASSWORD: &str = "aqlplus2027";
 
 fn admin_password() -> Result<String, String> {
     Ok(ADMIN_PASSWORD.to_string())
-=======
-/// Приоритет: переменная окружения при запуске, переменная при сборке, значение по умолчанию.
-fn admin_password() -> String {
-    std::env::var("AQLPLUS_ADMIN_PASSWORD")
-        .ok()
-        .filter(|value| !value.is_empty())
-        .or_else(|| {
-            option_env!("AQLPLUS_ADMIN_PASSWORD")
-                .filter(|value| !value.is_empty())
-                .map(str::to_string)
-        })
-        .unwrap_or_else(|| DEFAULT_ADMIN_PASSWORD.to_string())
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 }
 
 async fn authorize(state: &AppState, password: &str) -> Result<(), String> {
@@ -940,11 +762,7 @@ async fn authorize(state: &AppState, password: &str) -> Result<(), String> {
         }
         *guard = AdminGuard::default();
     }
-<<<<<<< HEAD
     if password == admin_password()? {
-=======
-    if password == admin_password() {
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
         guard.failures = 0;
         return Ok(());
     }
@@ -984,13 +802,9 @@ fn explain_failure(status: u16, action: &str, body: &str, details: &str) -> Stri
             "Не найдено или нет доступа. Проверьте, что репозиторий {REPOSITORY} выбран \
              в токене, а ветка {BRANCH} и файл существуют"
         ),
-<<<<<<< HEAD
         400 => "GitHub не принял формат запроса. Проверьте имя файла и данные материала; если это загрузка файла, приложение попробует резервный способ".to_string(),
         409 => "Репозиторий изменился во время записи. Повторите ещё раз".to_string(),
         413 => "Запрос слишком большой. Используйте загрузку через Release Assets".to_string(),
-=======
-        409 => "Репозиторий изменился во время записи. Повторите ещё раз".to_string(),
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
         422 => format!("GitHub отклонил данные. Проверьте ветку {BRANCH} и имя файла"),
         429 => "Слишком много запросов. Подождите несколько минут".to_string(),
         _ => "Повторите позже".to_string(),
@@ -1187,12 +1001,6 @@ async fn download_book(
 /// Возвращает байты PDF для встроенной читалки.
 #[tauri::command]
 async fn read_book(state: State<'_, AppState>, book_id: String) -> Result<Response, String> {
-<<<<<<< HEAD
-=======
-    if let Some(item) = BUNDLED.iter().find(|item| item.id == book_id) {
-        return Ok(Response::new(item.bytes.to_vec()));
-    }
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
     let book = find_book(&state, &book_id).await?;
     let bytes = fs::read(book_file(&state.data_dir, &book))
         .map_err(|_| "Сначала скачайте книгу".to_string())?;
@@ -1217,7 +1025,6 @@ async fn verify_admin_access(state: State<'_, AppState>, password: String) -> Re
     authorize(&state, &password).await
 }
 
-<<<<<<< HEAD
 #[derive(Debug, Deserialize)]
 struct ReleaseAsset {
     id: u64,
@@ -1332,8 +1139,6 @@ fn mime_for_extension(extension: &str) -> &'static str {
     }
 }
 
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 #[tauri::command]
 async fn publish_book(
     app: AppHandle,
@@ -1346,7 +1151,6 @@ async fn publish_book(
     let token = clean_token(&token)?;
     let extension = draft_extension(&draft)?;
     let path = draft_path(&draft)?;
-<<<<<<< HEAD
     let file_path = PathBuf::from(&draft.file_path);
     let actual_extension = file_path.extension().and_then(|value| value.to_str()).unwrap_or("").to_ascii_lowercase();
     if actual_extension != extension {
@@ -1377,42 +1181,10 @@ async fn publish_book(
         description: draft.description.trim().chars().take(600).collect(), extension: extension.clone(),
         cover: draft_cover(&draft.cover)?, year: draft.year, number: draft.number, path: path.clone(),
         sha, size, added_at: now_seconds(), download_url: None, asset_id: None,
-=======
-    let bytes = decode_base64(&draft.content)?;
-    if bytes.is_empty() {
-        return Err("Файл пустой".to_string());
-    }
-    if extension == "pdf" && !bytes.starts_with(b"%PDF") {
-        return Err("Выберите корректный файл PDF".to_string());
-    }
-    if bytes.len() > MAX_UPLOAD_BYTES {
-        return Err("Из программы можно загрузить файл до 25 МБ".to_string());
-    }
-    let category = Some(clean_name(&draft.category, 40))
-        .filter(|value| !value.is_empty())
-        .unwrap_or_else(|| "Учебники".to_string());
-    let book = Book {
-        id: path.clone(),
-        title: draft.title.trim().to_string(),
-        author: draft.author.trim().to_string(),
-        subject: path.split('/').nth(1).unwrap_or_default().to_string(),
-        category,
-        description: draft.description.trim().chars().take(600).collect(),
-        price: draft_price(draft.price)?,
-        extension,
-        cover: draft_cover(&draft.cover)?,
-        year: draft.year,
-        number: draft.number,
-        path: path.clone(),
-        sha: git_blob_sha(&bytes),
-        size: bytes.len() as u64,
-        added_at: now_seconds(),
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
     };
 
     let _gate = state.publish_gate.lock().await;
     check_access(&state.client, token).await?;
-<<<<<<< HEAD
     let existing_book = { state.catalog.lock().await.books.iter().find(|item| item.id == book.id).cloned() };
     if let Some(existing) = existing_book.as_ref() {
         if existing.sha != book.sha {
@@ -1482,33 +1254,6 @@ async fn publish_book(
     let books = write_catalog(&state.client, token, &book.id, Some(&book), &message)
         .await
         .map_err(|error| format!("Файл загружен, но catalog.json не обновлён. Повторите публикацию — уже загруженный файл будет переиспользован.\n{error}"))?;
-=======
-    match get_file(&state.client, token, &path).await? {
-        // Тот же файл уже загружен: прошлая попытка прервалась до записи каталога.
-        Some(existing) if existing.sha == book.sha => {}
-        Some(_) => {
-            return Err(format!(
-                "Файл {path} уже существует с другим содержимым. Измените номер или название \
-                 либо сначала удалите старую книгу"
-            ));
-        }
-        None => {
-            let body = json!({
-                "message": format!("Добавлена книга: {}", book.title),
-                "content": STANDARD.encode(&bytes),
-                "branch": BRANCH,
-            });
-            let request = state.client.put(contents_url(&path)?).json(&body);
-            github_call(request, token, "загрузка файла").await?;
-        }
-    }
-    let message = format!("Каталог: добавлен материал {}", book.title);
-    let books = write_catalog(&state.client, token, &book.id, Some(&book), &message)
-        .await
-        .map_err(|error| {
-            format!("Файл загружен, но catalog.json не обновлён. Нажмите «Опубликовать» ещё раз.\n{error}")
-        })?;
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
     apply_published(&app, &state, books).await
 }
 
@@ -1523,16 +1268,11 @@ async fn delete_book(
     authorize(&state, &password).await?;
     let token = clean_token(&token)?;
     if !is_book_path(&book_id) {
-<<<<<<< HEAD
         return Err("Удалять можно только материалы из каталога books".to_string());
-=======
-        return Err("Удалять можно только файлы из папки books".to_string());
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
     }
 
     let _gate = state.publish_gate.lock().await;
     check_access(&state.client, token).await?;
-<<<<<<< HEAD
     let current_book = { state.catalog.lock().await.books.iter().find(|item| item.id == book_id).cloned() };
     if let Some(asset_id) = current_book.as_ref().and_then(|book| book.asset_id) {
         let request = state.client.delete(api_url("releases/assets", &asset_id.to_string())?);
@@ -1541,10 +1281,6 @@ async fn delete_book(
             return Err(explain_failure(status.as_u16(), "удаление большого файла из GitHub Release", &body, &details));
         }
     } else if let Some(file) = get_file(&state.client, token, &book_id).await? {
-=======
-    // Отсутствующий файл не ошибка: остаётся убрать запись из каталога.
-    if let Some(file) = get_file(&state.client, token, &book_id).await? {
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
         let body = json!({
             "message": format!("Удалён файл: {book_id}"),
             "sha": file.sha,
@@ -1691,10 +1427,7 @@ async fn export_archive_entry(
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tauri::Builder::default()
-<<<<<<< HEAD
         .plugin(tauri_plugin_dialog::init())
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
         .setup(|app| {
             let data_dir = app.path().app_data_dir()?;
             let catalog = load_catalog(&data_dir);
