@@ -11,6 +11,18 @@
       "subject": "Разное",
       "title": "ss",
       "year": null
+    },
+    {
+      "addedAt": 1796586444,
+      "author": "",
+      "id": "books/Разное/DSAD.pdf",
+      "number": null,
+      "path": "books/Разное/DSAD.pdf",
+      "sha": "26d8b3f655e73a02d4dded61369229f15bb1c572",
+      "size": 10760086,
+      "subject": "Разное",
+      "title": "DSAD",
+      "year": null
     }
   ]
 }
