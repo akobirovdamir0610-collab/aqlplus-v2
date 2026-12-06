@@ -1,62 +1,33 @@
 (() => {
   "use strict";
-  const OWNER = "akobirovdamir0610-collab";
-  const REPO = "aqlplus-v2";
-  const BRANCH = "main";
-  const CATALOG_URL = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/catalog.json`;
-  const RAW_BASE = `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
-  const VIDEO = new Set(["mp4","m4v","webm","mov","mkv","avi"]);
-  const $ = (id) => document.getElementById(id);
-  let books = [];
-  const safe = (value) => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-  const extension = (book) => String(book.extension || book.path?.split(".").pop() || "file").replace(/^\./,"").toLowerCase();
-  function urlFor(book) {
-    const external = String(book.downloadUrl || book.download_url || "");
-    if (/^https:\/\/(github\.com|objects\.githubusercontent\.com|release-assets\.githubusercontent\.com)\//i.test(external)) return external;
-    const path = String(book.path || "").replace(/^\/+/, "");
-    if (!path.startsWith("books/") || path.split("/").some(p => !p || p === "." || p === ".." || p.includes("\\"))) return "";
-    return RAW_BASE + path.split("/").map(encodeURIComponent).join("/");
+  const OWNER="akobirovdamir0610-collab",REPO="aqlplus-v2",BRANCH="main";
+  const CATALOG_URL="./catalog.json";
+  const RAW_BASE=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+  const VIDEO=new Set(["mp4","m4v","webm","mov","mkv","avi"]);
+  const AUDIO=new Set(["mp3","m4a","wav","ogg","flac","aac"]);
+  const PDF=new Set(["pdf"]);
+  const LABELS={pdf:"PDF",doc:"Word",docx:"Word",xls:"Excel",xlsx:"Excel",csv:"CSV",ppt:"PowerPoint",pptx:"PowerPoint",odp:"Презентация",txt:"Текст",rtf:"RTF",epub:"Электронная книга",mobi:"Электронная книга",azw3:"Электронная книга",mp3:"Аудио",m4a:"Аудио",wav:"Аудио",ogg:"Аудио",flac:"Аудио",aac:"Аудио",mp4:"Видео",m4v:"Видео",webm:"Видео",mov:"Видео",mkv:"Видео",avi:"Видео",zip:"Архив",rar:"Архив","7z":"Архив",tar:"Архив",gz:"Архив"};
+  const ICONS={video:"▶",audio:"♫",pdf:"▤",presentation:"▧",spreadsheet:"▦",ebook:"▣",archive:"▤",text:"≡",document:"▤",other:"◇"};
+  const $=id=>document.getElementById(id);
+  let books=[],activeCategory="",lastUpdated=null;
+  const safe=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function extOf(b){let e=String(b.extension||"").toLowerCase().replace(/^\./,"");if(!e&&b.path)e=String(b.path).split("/").pop().split(".").pop().toLowerCase();return e||"file";}
+  function kindOf(e){if(VIDEO.has(e))return"video";if(AUDIO.has(e))return"audio";if(PDF.has(e))return"pdf";if(["ppt","pptx","odp"].includes(e))return"presentation";if(["xls","xlsx","csv"].includes(e))return"spreadsheet";if(["epub","mobi","azw3"].includes(e))return"ebook";if(["zip","rar","7z","tar","gz"].includes(e))return"archive";if(["txt","rtf"].includes(e))return"text";if(["doc","docx"].includes(e))return"document";return"other";}
+  function categoryOf(b){const c=String(b.category||"").trim();if(c)return c;const k=kindOf(extOf(b));return({video:"Видеоматериалы",audio:"Аудиокниги и аудио",pdf:"PDF-документы",presentation:"Презентации",spreadsheet:"Таблицы",ebook:"Электронные книги",archive:"Архивы",text:"Текстовые материалы",document:"Документы",other:"Другие материалы"})[k];}
+  function urlFor(b){const external=String(b.downloadUrl||b.download_url||"");if(/^https:\/\/(github\.com|objects\.githubusercontent\.com|release-assets\.githubusercontent\.com)\//i.test(external))return external;const path=String(b.path||"").replace(/^\/+/,"");if(!path.startsWith("books/")||path.split("/").some(p=>!p||p==="."||p===".."||p.includes("\\")))return"";return RAW_BASE+path.split("/").map(encodeURIComponent).join("/");}
+  function sizeLabel(n){n=Number(n||0);if(!n)return"";const units=["Б","КБ","МБ","ГБ"];let i=0;while(n>=1024&&i<3){n/=1024;i++;}return n.toFixed(i?1:0)+" "+units[i];}
+  function formatDate(value){const n=Number(value||0);if(!n)return"";const d=new Date(n<1e12?n*1000:n);return Number.isNaN(d.getTime())?"":d.toLocaleDateString("ru-RU",{day:"numeric",month:"short",year:"numeric"});}
+  function fillSelect(id,values,label){const s=$(id),old=s.value;s.innerHTML=`<option value="">${label}</option>`+values.map(v=>`<option value="${safe(v)}">${safe(v)}</option>`).join("");if(values.includes(old))s.value=old;}
+  function renderCategories(){const names=[...new Set(books.map(categoryOf))].sort((a,b)=>a.localeCompare(b,"ru"));const root=$("category-chips");root.innerHTML=`<button class="category-chip ${activeCategory===""?"is-active":""}" data-category="" type="button">Все материалы <span>${books.length}</span></button>`+names.map(n=>`<button class="category-chip ${activeCategory===n?"is-active":""}" data-category="${safe(n)}" type="button">${safe(n)} <span>${books.filter(b=>categoryOf(b)===n).length}</span></button>`).join("");root.querySelectorAll("[data-category]").forEach(btn=>btn.addEventListener("click",()=>{activeCategory=btn.dataset.category;renderCategories();render();}));}
+  function updateStats(){ $("stat-total").textContent=books.length.toLocaleString("ru-RU");$("stat-categories").textContent=new Set(books.map(categoryOf)).size;$("stat-formats").textContent=new Set(books.map(extOf)).size;$("sync-label").textContent="Каталог синхронизирован";$("sync-time").textContent=lastUpdated?"Обновлено "+lastUpdated.toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"}):"Данные из PULT"; }
+  function matches(b,q,subject,format){const e=extOf(b),hay=[b.title,b.author,b.subject,b.category,b.description,e,categoryOf(b)].join(" ").toLocaleLowerCase("ru");return(!q||hay.includes(q))&&(!subject||b.subject===subject)&&(!format||e===format)&&(!activeCategory||categoryOf(b)===activeCategory);}
+  function card(b,i){const e=extOf(b),k=kindOf(e),url=urlFor(b),title=safe(b.title||String(b.path||"Материал").split("/").pop()),meta=[b.author,b.subject,b.year].filter(Boolean).map(safe).join(" · "),desc=safe(b.description||""),date=formatDate(b.addedAt||b.added_at),size=sizeLabel(b.size),label=LABELS[e]||e.toUpperCase(),cat=safe(categoryOf(b));let preview="";
+    if(url&&(VIDEO.has(e)||AUDIO.has(e)||PDF.has(e)))preview=`<button type="button" class="action-primary" data-preview="${safe(b.id||b.path)}">Открыть</button>`;
+    const download=url?`<a href="${safe(url)}" target="_blank" rel="noopener noreferrer" download>Скачать ↓</a>`:`<span class="card-actions__disabled">Файл недоступен</span>`;
+    return `<article class="material-card" style="animation-delay:${Math.min(i%9,8)*35}ms"><div class="card-top"><span class="file-badge file-badge--${k}">${label}</span><span class="card-size">${size}</span></div><div class="card-icon" aria-hidden="true">${ICONS[k]||ICONS.other}</div><h3>${title}</h3><div class="card-meta">${meta||"Учебный материал"}${date?" · "+date:""}</div>${desc?`<p class="card-description">${desc}</p>`:`<p class="card-description">Материал опубликован в библиотеке AqlPlus.</p>`}<div class="card-category">${cat}</div><div class="card-actions">${preview}${download}</div></article>`;
   }
-  function render() {
-    const q = $("search").value.trim().toLocaleLowerCase("ru");
-    const subject = $("subject").value;
-    const format = $("format").value;
-    const visible = books.filter(book => {
-      const hay = [book.title,book.author,book.subject,book.category,book.description].join(" ").toLocaleLowerCase("ru");
-      return (!q || hay.includes(q)) && (!subject || book.subject === subject) && (!format || extension(book) === format);
-    });
-    $("library").innerHTML = visible.map(book => {
-      const ext = extension(book), url = urlFor(book);
-      const title = safe(book.title || "Без названия");
-      const meta = [book.author,book.subject,book.year].filter(Boolean).map(safe).join(" · ");
-      const action = url ? `<a href="${safe(url)}" target="_blank" rel="noopener" download>Скачать</a>` : "";
-      const open = url && ext === "pdf" ? `<a class="secondary" href="${safe(url)}" target="_blank" rel="noopener">Открыть PDF</a>` : "";
-      const video = url && VIDEO.has(ext) ? `<video controls preload="none" src="${safe(url)}"></video>` : "";
-      return `<article class="book"><span class="format">${safe(ext.toUpperCase())}</span><h2>${title}</h2><div class="meta">${meta || "Учебный материал"}</div>${video}<div class="actions">${open}${action}</div></article>`;
-    }).join("");
-    $("empty").hidden = visible.length !== 0;
-    $("status").textContent = `Материалов: ${visible.length} из ${books.length}`;
-  }
-  function fillSelect(id, values, label) {
-    const select = $(id), current = select.value;
-    select.innerHTML = `<option value="">${label}</option>` + values.map(v => `<option value="${safe(v)}">${safe(v)}</option>`).join("");
-    if (values.includes(current)) select.value = current;
-  }
-  async function init() {
-    try {
-      const response = await fetch(CATALOG_URL, {cache:"no-store"});
-      if (!response.ok) throw new Error(`GitHub вернул HTTP ${response.status}`);
-      const catalog = await response.json();
-      books = Array.isArray(catalog.books) ? catalog.books : [];
-      fillSelect("subject",[...new Set(books.map(b=>b.subject).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru")),"Все предметы");
-      fillSelect("format",[...new Set(books.map(extension))].sort(),"Все форматы");
-      render();
-    } catch(error) {
-      $("status").textContent = "Не удалось загрузить каталог: " + error.message;
-    }
-  }
-  $("search").addEventListener("input",render);
-  $("subject").addEventListener("change",render);
-  $("format").addEventListener("change",render);
-  init();
+  function openPreview(book){const url=urlFor(book);if(!url)return;const e=extOf(book),body=$("preview-body");$("preview-title").textContent=book.title||"Материал";$("preview-download").href=url;body.replaceChildren();let node;if(VIDEO.has(e)){node=document.createElement("video");node.controls=true;node.preload="metadata";node.playsInline=true;node.src=url;}else if(AUDIO.has(e)){node=document.createElement("audio");node.controls=true;node.preload="metadata";node.src=url;}else if(PDF.has(e)){node=document.createElement("iframe");node.src=url+"#toolbar=1&navpanes=0";node.title=book.title||"PDF";}if(node)body.append(node);else{const p=document.createElement("p");p.textContent="Для этого формата доступно скачивание файла.";body.append(p);} $("preview").showModal();}
+  function render(){const q=$("search").value.trim().toLocaleLowerCase("ru"),subject=$("subject").value,format=$("format").value;const visible=books.filter(b=>matches(b,q,subject,format));const groups=new Map();for(const b of visible){const c=categoryOf(b);if(!groups.has(c))groups.set(c,[]);groups.get(c).push(b);}const root=$("library-grid");root.innerHTML=[...groups].map(([name,items])=>`<section class="library-group"><div class="group-head"><h3 class="group-title"><span>✦</span>${safe(name)}</h3><span class="group-count">${items.length} материалов</span></div><div class="cards">${items.map((b,i)=>card(b,i)).join("")}</div></section>`).join("");$("empty").hidden=visible.length>0;$("result-count").textContent=`Показано ${visible.length} из ${books.length}`;$("status").textContent=books.length?`В каталоге ${books.length} материалов. Данные автоматически берутся из публикаций PULT.`:"Каталог пока пуст — опубликованные материалы появятся здесь после синхронизации.";root.querySelectorAll("[data-preview]").forEach(btn=>btn.addEventListener("click",()=>{const b=books.find(x=>String(x.id||x.path)===btn.dataset.preview);if(b)openPreview(b);}));}
+  async function loadCatalog(){const btn=$("refresh");btn.disabled=true;btn.classList.add("is-loading");$("status").textContent="Обновляем каталог AqlPlus…";try{const response=await fetch(CATALOG_URL+"?v="+Date.now(),{cache:"no-store"});if(!response.ok)throw new Error("HTTP "+response.status);const data=await response.json();books=Array.isArray(data.books)?data.books:[];books.sort((a,b)=>Number(b.addedAt||b.added_at||0)-Number(a.addedAt||a.added_at||0));lastUpdated=new Date();fillSelect("subject",[...new Set(books.map(b=>b.subject).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"ru")),"Все предметы");fillSelect("format",[...new Set(books.map(extOf))].sort(),"Все типы");renderCategories();updateStats();render();}catch(error){$("status").textContent="Не удалось загрузить каталог: "+error.message;$("sync-label").textContent="Нет соединения";}finally{btn.disabled=false;btn.classList.remove("is-loading");}}
+  $("search").addEventListener("input",render);$("subject").addEventListener("change",render);$("format").addEventListener("change",render);$("refresh").addEventListener("click",loadCatalog);$("clear").addEventListener("click",()=>{$("search").value="";$("subject").value="";$("format").value="";activeCategory="";renderCategories();render();});$("empty-reset").addEventListener("click",()=>$("clear").click());$("preview-close").addEventListener("click",()=>$("preview").close());$("preview").addEventListener("close",()=>{$("preview-body").replaceChildren();});$("year").textContent=new Date().getFullYear();loadCatalog();setInterval(loadCatalog,5*60*1000);
 })();
