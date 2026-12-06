@@ -1,32 +1,25 @@
-<<<<<<< HEAD
 # Rust / Tauri build output
+/target/
 /src-tauri/target/
 /src-tauri/gen/android/.gradle/
 /src-tauri/gen/android/**/build/
 
-# Android signing material and local secrets
-=======
-﻿target/
-node_modules/
-dist/
-build/
+# Frontend build output
+/node_modules/
+/dist/
+/build/
 materials_sorted/
 *.log
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
+
+# Android signing material and local secrets
 *.keystore
 *.jks
 keystore.properties
 .env
 .env.*
-<<<<<<< HEAD
 !.env.example
 
-# Editor / OS files
-.DS_Store
-Thumbs.db
-.vscode/
-.idea/
-=======
+# Large local media/archives: publish through PULT/Release Assets
 *.mp4
 *.mkv
 *.avi
@@ -42,4 +35,9 @@ Thumbs.db
 *.gz
 *.bz2
 *.xz
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
