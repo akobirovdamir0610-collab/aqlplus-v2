@@ -510,12 +510,9 @@ input[type="file"] { padding: 8px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
-<<<<<<< HEAD
 
 
 /* Видеоуроки */
 .video-player { display: block; width: 100%; max-height: min(70vh, 720px); aspect-ratio: 16 / 9; border-radius: var(--radius-card); background: #000; }
 .dialog--wide { width: min(900px, calc(100vw - 32px)); max-height: calc(100dvh - 32px); overflow: auto; }
 .field__label { display: block; margin-bottom: 6px; font-weight: 650; }
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988

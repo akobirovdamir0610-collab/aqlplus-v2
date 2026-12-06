@@ -198,19 +198,11 @@ fn view(entries: Vec<ArchiveEntry>, hint: &str) -> ArchiveView {
 }
 
 fn read_file(path: &Path) -> Result<Vec<u8>, String> {
-<<<<<<< HEAD
     let metadata = fs::metadata(path).map_err(io_err)?;
     if metadata.len() > MAX_BYTES {
         return Err("Архив слишком большой".to_string());
     }
     fs::read(path).map_err(io_err)
-=======
-    let bytes = fs::read(path).map_err(io_err)?;
-    if bytes.len() as u64 > MAX_BYTES {
-        return Err("Архив слишком большой".to_string());
-    }
-    Ok(bytes)
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 }
 
 fn gunzip(bytes: &[u8]) -> Result<Vec<u8>, String> {

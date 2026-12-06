@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <title>AqlPlus — веб-библиотека</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="top"><a class="brand" href="./"><span class="mark">A+</span><span><b>AqlPlus</b><small>Открытая учебная библиотека</small></span></a><span class="readonly">Только чтение</span></header>
+  <main>
+    <section class="hero"><p class="eyebrow">ЗНАНИЯ БЕЗ ГРАНИЦ</p><h1>Учебные материалы<br><em>в одном месте</em></h1><p>Находите учебники, презентации, видеоуроки и другие материалы. Скачивайте их прямо из библиотеки.</p></section>
+    <section class="tools"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Поиск по названию, автору или предмету" autocomplete="off"></label><select id="subject"><option value="">Все предметы</option></select><select id="format"><option value="">Все форматы</option></select></section>
+    <div class="status" id="status" role="status">Загружаем каталог…</div>
+    <section class="grid" id="library" aria-live="polite"></section>
+    <div class="empty" id="empty" hidden>Материалы не найдены.</div>
+  </main>
+  <footer>© AqlPlus · Веб-библиотека для студентов</footer>
+</body>
+</html>
