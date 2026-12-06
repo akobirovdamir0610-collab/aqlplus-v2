@@ -16,9 +16,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="app.js" defer></script>
 </head>
 <body>
+  <section id="auth-gate" class="auth-gate"><div class="auth-shell"><div class="auth-brand"><span class="brand__mark">A<span>+</span></span><div><strong>AqlPlus</strong><small>Китобхонаи рақамии дониш</small></div></div><div class="auth-copy"><p class="eyebrow">ФАЗОИ ДОНИШ БАРОИ ҲАМА</p><h1>Қадами аввал<br><em>ба сӯи дониш.</em></h1><p>Барои истифодаи китобхонаи AqlPlus ворид шав ё ҳисоби нави худро соз.</p></div><div class="auth-card"><div class="auth-tabs"><button type="button" id="auth-tab-login" class="is-active">Воридшавӣ</button><button type="button" id="auth-tab-signup">Бақайдгирӣ</button></div><form id="auth-form" novalidate><label id="auth-name-wrap" class="auth-field" hidden><span>Ному насаб</span><input id="auth-name" type="text" autocomplete="name" placeholder="Ному насаби шумо"></label><label class="auth-field"><span>Почтаи электронӣ</span><input id="auth-email" type="email" autocomplete="email" placeholder="name@example.com" required></label><label class="auth-field"><span>Рамз</span><input id="auth-password" type="password" autocomplete="current-password" placeholder="Ҳадди ақал 6 аломат" minlength="6" required></label><button id="auth-submit" class="auth-submit" type="submit">Ворид шудан →</button><button id="auth-forgot" class="auth-forgot" type="button">Рамзро фаромӯш кардед?</button><p id="auth-message" class="auth-message" role="status">Ҳисоби худро ворид кунед ё сабти ном намоед.</p></form></div><div class="auth-foot">AqlPlus · Омӯзиш оғоз мешавад</div></div></section>
   <div class="ambient ambient--one"></div><div class="ambient ambient--two"></div>
   <header class="topbar">
     <a class="brand" href="./" aria-label="AqlPlus — саҳифаи асосӣ">
@@ -26,7 +28,7 @@
       <span class="brand__copy"><strong>AqlPlus</strong><small>Китобхонаи рақамии дониш</small></span>
     </a>
     <nav class="topnav" aria-label="Паймоиши асосӣ"><a class="topnav__link is-active" href="#library">Китобхона</a><a class="topnav__link" href="#categories">Категорияҳо</a></nav>
-    <div class="top-actions"><span class="live-pill"><i></i> Феҳрист нав мешавад</span><button id="refresh" class="icon-button" type="button" aria-label="Навсозии феҳрист" title="Навсозии феҳрист"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg></button></div>
+    <div class="top-actions"><span id="account-label" class="account-label" hidden></span><button id="auth-logout" class="logout-button" type="button" hidden>Баромадан</button><span class="live-pill"><i></i> Феҳрист нав мешавад</span><button id="refresh" class="icon-button" type="button" aria-label="Навсозии феҳрист" title="Навсозии феҳрист"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg></button></div>
   </header>
   <main>
     <section class="hero">
