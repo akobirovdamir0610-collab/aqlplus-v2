@@ -53,10 +53,7 @@ version = "1.2.0"
 dependencies = [
  "base64 0.22.1",
  "flate2",
-<<<<<<< HEAD
  "futures-util",
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
  "reqwest 0.12.28",
  "serde",
  "serde_json",
@@ -64,13 +61,9 @@ dependencies = [
  "tar",
  "tauri",
  "tauri-build",
-<<<<<<< HEAD
  "tauri-plugin-dialog",
  "tokio",
  "tokio-util",
-=======
- "tokio",
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
  "zip",
 ]
 
@@ -2131,10 +2124,7 @@ dependencies = [
  "objc2-core-foundation",
  "objc2-foundation",
  "objc2-quartz-core",
-<<<<<<< HEAD
  "objc2-uniform-type-identifiers",
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 ]
 
 [[package]]
@@ -2237,10 +2227,7 @@ checksum = "e3e0adef53c21f888deb4fa59fc59f7eb17404926ee8a6f59f5df0fd7f9f3272"
 dependencies = [
  "bitflags",
  "block2",
-<<<<<<< HEAD
  "libc",
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
  "objc2",
  "objc2-core-foundation",
 ]
@@ -2290,7 +2277,6 @@ dependencies = [
 ]
 
 [[package]]
-<<<<<<< HEAD
 name = "objc2-uniform-type-identifiers"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2301,8 +2287,6 @@ dependencies = [
 ]
 
 [[package]]
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 name = "objc2-user-notifications"
 version = "0.3.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2736,10 +2720,7 @@ dependencies = [
  "base64 0.22.1",
  "bytes",
  "futures-core",
-<<<<<<< HEAD
  "futures-util",
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
  "http",
  "http-body",
  "http-body-util",
@@ -2759,20 +2740,14 @@ dependencies = [
  "sync_wrapper",
  "tokio",
  "tokio-rustls",
-<<<<<<< HEAD
  "tokio-util",
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
  "tower",
  "tower-http",
  "tower-service",
  "url",
  "wasm-bindgen",
  "wasm-bindgen-futures",
-<<<<<<< HEAD
  "wasm-streams 0.4.2",
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
  "web-sys",
  "webpki-roots",
 ]
@@ -2807,16 +2782,11 @@ dependencies = [
  "url",
  "wasm-bindgen",
  "wasm-bindgen-futures",
-<<<<<<< HEAD
  "wasm-streams 0.5.0",
-=======
- "wasm-streams",
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
  "web-sys",
 ]
 
 [[package]]
-<<<<<<< HEAD
 name = "rfd"
 version = "0.18.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2844,8 +2814,6 @@ dependencies = [
 ]
 
 [[package]]
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 name = "ring"
 version = "0.17.14"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2950,10 +2918,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "3fbf2ae1b8bc8e02df939598064d22402220cd5bbcca1c76f7d6a310974d5615"
 dependencies = [
  "dyn-clone",
-<<<<<<< HEAD
  "indexmap 1.9.3",
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
  "schemars_derive",
  "serde",
  "serde_json",
@@ -3609,7 +3574,6 @@ dependencies = [
 ]
 
 [[package]]
-<<<<<<< HEAD
 name = "tauri-plugin"
 version = "2.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3668,8 +3632,6 @@ dependencies = [
 ]
 
 [[package]]
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 name = "tauri-runtime"
 version = "2.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4247,7 +4209,6 @@ dependencies = [
 
 [[package]]
 name = "wasm-streams"
-<<<<<<< HEAD
 version = "0.4.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "15053d8d85c7eccdbefef60f06769760a563c7f0a9d6902a13d35c7800b0ad65"
@@ -4261,8 +4222,6 @@ dependencies = [
 
 [[package]]
 name = "wasm-streams"
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9d1ec4f6517c9e11ae630e200b2b65d193279042e28edd4a2cda233e46670bbb"
