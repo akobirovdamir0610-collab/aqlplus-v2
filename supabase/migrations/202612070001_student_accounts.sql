@@ -3,6 +3,22 @@
 
 create sequence if not exists public.aqlplus_student_number_seq start with 100001;
 
+create table if not exists public.profiles (
+  id uuid primary key references auth.users(id) on delete cascade,
+  public_id text not null unique default (
+    'AQL-' || lpad(nextval('public.aqlplus_student_number_seq')::text, 6, '0')
+  ),
+  email text,
+  display_name text not null default '',
+  role text not null default 'student' check (role in ('student', 'admin')),
+  account_status text not null default 'active' check (account_status in ('active', 'blocked')),
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+
+create index if not exists profiles_created_at_idx on public.profiles (created_at desc);
+create index if not exists profiles_public_id_idx on public.profiles (public_id);
+
 create or replace function public.aqlplus_is_admin()
 returns boolean
 language sql
@@ -21,22 +37,6 @@ $$;
 
 revoke all on function public.aqlplus_is_admin() from public;
 grant execute on function public.aqlplus_is_admin() to authenticated;
-
-create table if not exists public.profiles (
-  id uuid primary key references auth.users(id) on delete cascade,
-  public_id text not null unique default (
-    'AQL-' || lpad(nextval('public.aqlplus_student_number_seq')::text, 6, '0')
-  ),
-  email text,
-  display_name text not null default '',
-  role text not null default 'student' check (role in ('student', 'admin')),
-  account_status text not null default 'active' check (account_status in ('active', 'blocked')),
-  created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now()
-);
-
-create index if not exists profiles_created_at_idx on public.profiles (created_at desc);
-create index if not exists profiles_public_id_idx on public.profiles (public_id);
 
 create or replace function public.aqlplus_create_profile()
 returns trigger
