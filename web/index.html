@@ -2,21 +2,60 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0b1020">
-  <title>AqlPlus — веб-библиотека</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#080d13">
+  <meta name="description" content="AqlPlus — открытая цифровая учебная библиотека. Книги, документы, презентации, аудио и видео в одном месте.">
+  <title>AqlPlus — цифровая учебная библиотека</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <script src="app.js" defer></script>
 </head>
 <body>
-  <header class="top"><a class="brand" href="./"><span class="mark">A+</span><span><b>AqlPlus</b><small>Открытая учебная библиотека</small></span></a><span class="readonly">Только чтение</span></header>
+  <div class="ambient ambient--one"></div><div class="ambient ambient--two"></div>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="AqlPlus — главная">
+      <span class="brand__mark">A<span>+</span></span>
+      <span class="brand__copy"><strong>AqlPlus</strong><small>Цифровая библиотека знаний</small></span>
+    </a>
+    <nav class="topnav" aria-label="Основная навигация"><a class="topnav__link is-active" href="#library">Библиотека</a><a class="topnav__link" href="#categories">Категории</a></nav>
+    <div class="top-actions"><span class="live-pill"><i></i> Каталог обновляется</span><button id="refresh" class="icon-button" type="button" aria-label="Обновить каталог" title="Обновить каталог"><svg viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.8-2L20 12M4 12l2.6 5a7 7 0 0 0 11.8-2"/></svg></button></div>
+  </header>
   <main>
-    <section class="hero"><p class="eyebrow">ЗНАНИЯ БЕЗ ГРАНИЦ</p><h1>Учебные материалы<br><em>в одном месте</em></h1><p>Находите учебники, презентации, видеоуроки и другие материалы. Скачивайте их прямо из библиотеки.</p></section>
-    <section class="tools"><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Поиск по названию, автору или предмету" autocomplete="off"></label><select id="subject"><option value="">Все предметы</option></select><select id="format"><option value="">Все форматы</option></select></section>
-    <div class="status" id="status" role="status">Загружаем каталог…</div>
-    <section class="grid" id="library" aria-live="polite"></section>
-    <div class="empty" id="empty" hidden>Материалы не найдены.</div>
+    <section class="hero">
+      <div class="hero__content"><p class="eyebrow"><span></span> ЗНАНИЯ ОТКРЫВАЮТ ВОЗМОЖНОСТИ</p>
+        <h1>Твоя библиотека.<br><em>Твой путь к знаниям.</em></h1>
+        <p class="hero__lead">Учебники, лекции, презентации, аудио и видео — всё необходимое для учёбы собрано в одном удобном пространстве.</p>
+        <a class="hero__cta" href="#library">Открыть библиотеку <span>↘</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit--a"></div><div class="orbit orbit--b"></div><div class="hero-art__core"><span>A</span><b>+</b></div><div class="float-card float-card--top"><span class="float-card__icon">✦</span><span><b>Учись свободно</b><small>Материалы в одном месте</small></span></div><div class="float-card float-card--bottom"><span class="float-card__play">▶</span><span><b>Видео и аудио</b><small>Смотри и слушай онлайн</small></span></div></div>
+      <div class="hero__glow"></div>
+    </section>
+    <section class="stats" aria-label="Статистика библиотеки">
+      <div class="stat"><span class="stat__icon">▤</span><span><b id="stat-total">—</b><small>Материалов</small></span></div>
+      <div class="stat"><span class="stat__icon">▦</span><span><b id="stat-categories">—</b><small>Категорий</small></span></div>
+      <div class="stat"><span class="stat__icon">◈</span><span><b id="stat-formats">—</b><small>Форматов</small></span></div>
+      <div class="stat stat--status"><span class="status-dot"></span><span><b id="sync-label">Подключаемся</b><small id="sync-time">Синхронизация каталога</small></span></div>
+    </section>
+    <section id="categories" class="category-section">
+      <div class="section-heading"><div><p class="eyebrow">НАВИГАЦИЯ</p><h2>Исследуй <em>категории</em></h2></div><span class="section-note">Выбери направление и найди нужное</span></div>
+      <div id="category-chips" class="category-chips"><button class="category-chip is-active" data-category="" type="button">Все материалы</button></div>
+    </section>
+    <section id="library" class="library-section">
+      <div class="section-heading section-heading--library"><div><p class="eyebrow">КОЛЛЕКЦИЯ AQLPLUS</p><h2>Материалы для <em>твоего развития</em></h2></div><span id="result-count" class="result-count">Загружаем каталог…</span></div>
+      <div class="toolbar">
+        <label class="searchbox"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="search" type="search" placeholder="Поиск по названию, автору, предмету…" autocomplete="off"></label>
+        <label class="select-wrap"><span>Предмет</span><select id="subject"><option value="">Все предметы</option></select></label>
+        <label class="select-wrap"><span>Тип файла</span><select id="format"><option value="">Все типы</option></select></label>
+        <button id="clear" class="clear-button" type="button">Сбросить</button>
+      </div>
+      <div id="status" class="notice" role="status" aria-live="polite">Подключаемся к каталогу…</div>
+      <div id="library-grid" class="library-groups" aria-live="polite"></div>
+      <div id="empty" class="empty-state" hidden><span>⌕</span><h3>Ничего не найдено</h3><p>Попробуй изменить запрос или выбрать другую категорию.</p><button id="empty-reset" type="button">Сбросить фильтры</button></div>
+    </section>
   </main>
-  <footer>© AqlPlus · Веб-библиотека для студентов</footer>
+  <footer class="footer"><a class="brand brand--footer" href="./"><span class="brand__mark">A<span>+</span></span><span class="brand__copy"><strong>AqlPlus</strong><small>Образование без границ</small></span></a><span>© <span id="year"></span> AqlPlus. Пространство знаний для каждого.</span><a href="#top" class="back-top">Наверх ↑</a></footer>
+  <dialog id="preview" class="preview-dialog"><div class="preview-head"><div><span class="eyebrow">ПРОСМОТР МАТЕРИАЛА</span><h2 id="preview-title">Материал</h2></div><button id="preview-close" class="icon-button" type="button" aria-label="Закрыть">×</button></div><div id="preview-body" class="preview-body"></div><div class="preview-foot"><a id="preview-download" class="primary-button" href="#" target="_blank" rel="noopener">Скачать файл ↓</a></div></dialog>
 </body>
 </html>
