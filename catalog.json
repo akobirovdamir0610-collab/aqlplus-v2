@@ -1,3 +1,16 @@
 {
-  "books": []
+  "books": [
+    {
+      "addedAt": 1796585919,
+      "author": "",
+      "id": "books/Разное/ss.pdf",
+      "number": null,
+      "path": "books/Разное/ss.pdf",
+      "sha": "a42d060382805397dd8bd7405ca8e080d26cd897",
+      "size": 815213,
+      "subject": "Разное",
+      "title": "ss",
+      "year": null
+    }
+  ]
 }
