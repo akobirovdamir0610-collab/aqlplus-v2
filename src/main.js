@@ -12,17 +12,15 @@
   const ARCHIVES = new Set(["zip", "rar", "7z", "tar", "gz"]);
   const VIDEOS = new Set(["mp4", "m4v", "webm"]);
   const FORMAT_LABEL = {
-    pdf: "PDF", doc: "DOC", docx: "DOCX", xls: "XLS", xlsx: "XLSX",
-    ppt: "PPT", pptx: "PPTX", txt: "TXT", zip: "ZIP", rar: "RAR", "7z": "7Z", tar: "TAR", gz: "GZ",
-    mp4: "MP4 В· Р’РР”Р•Рћ", m4v: "M4V В· Р’РР”Р•Рћ", mov: "MOV В· Р’РР”Р•Рћ", webm: "WEBM В· Р’РР”Р•Рћ", mkv: "MKV В· Р’РР”Р•Рћ", avi: "AVI В· Р’РР”Р•Рћ", wmv: "WMV В· Р’РР”Р•Рћ", flv: "FLV В· Р’РР”Р•Рћ", "3gp": "3GP В· Р’РР”Р•Рћ", mpeg: "MPEG В· Р’РР”Р•Рћ", mpg: "MPG В· Р’РР”Р•Рћ", ts: "TS В· Р’РР”Р•Рћ",
+    pdf: "PDF", doc: "DOC", docx: "DOCX", xls: "XLS", xlsx: "XLSX", ppt: "PPT", pptx: "PPTX", txt: "TXT", zip: "ZIP", rar: "RAR", "7z": "7Z", tar: "TAR", gz: "GZ",
+    mp4: "MP4 · ВИДЕО", m4v: "M4V · ВИДЕО", mov: "MOV · ВИДЕО", webm: "WEBM · ВИДЕО", mkv: "MKV · ВИДЕО", avi: "AVI · ВИДЕО", wmv: "WMV · ВИДЕО", flv: "FLV · ВИДЕО", "3gp": "3GP · ВИДЕО", mpeg: "MPEG · ВИДЕО", mpg: "MPG · ВИДЕО", ts: "TS · ВИДЕО",
+    mp3: "MP3", m4a: "M4A", wav: "WAV", ogg: "OGG", flac: "FLAC", aac: "AAC", opus: "OPUS", aiff: "AIFF", mid: "MIDI", epub: "EPUB", mobi: "MOBI", azw3: "AZW3", rtf: "RTF", odt: "ODT", ods: "ODS", odp: "ODP", csv: "CSV", json: "JSON", md: "MD", html: "HTML", xml: "XML", jpg: "JPG", jpeg: "JPEG", png: "PNG", webp: "WEBP", gif: "GIF", bmp: "BMP", tif: "TIF", tiff: "TIFF", svg: "SVG", bz2: "BZ2", xz: "XZ", zst: "ZST",
     mp3: "MP3", m4a: "M4A", wav: "WAV", ogg: "OGG", flac: "FLAC", aac: "AAC", opus: "OPUS", aiff: "AIFF", mid: "MIDI", epub: "EPUB", mobi: "MOBI", azw3: "AZW3", rtf: "RTF", odt: "ODT", ods: "ODS", odp: "ODP", csv: "CSV", json: "JSON", md: "MD", html: "HTML", xml: "XML", jpg: "JPG", jpeg: "JPEG", png: "PNG", webp: "WEBP", gif: "GIF", bmp: "BMP", tif: "TIF", tiff: "TIFF", svg: "SVG", bz2: "BZ2", xz: "XZ", zst: "ZST",
   };
-  const DEFAULT_SUBJECTS = ["Р‘СѓС…РіР°Р»С‚РµСЂСЃРєРёР№ СѓС‡С‘С‚", "Р­РєРѕРЅРѕРјРёРєР°", "РЎРѕС†РёРѕР»РѕРіРёСЏ", "РџСЂРѕРіСЂР°РјРјРёСЂРѕРІР°РЅРёРµ", "РњР°С‚РµРјР°С‚РёРєР°", "Р›РѕРіРёРєР°"];
-  const DEFAULT_CATEGORIES = ["РЈС‡РµР±РЅРёРєРё", "РњРµС‚РѕРґРёС‡РєРё", "РџСЂРµР·РµРЅС‚Р°С†РёРё", "РўР°Р±Р»РёС†С‹", "РђСЂС…РёРІС‹"];
-  const FOLD = {
-    С‘: "Рµ", Сђ: "Рµ", УЈ: "Рё", УЇ: "Сѓ", Сћ: "Сѓ", У±: "Сѓ", Уі: "Сѓ",
-    У‘: "Р°", У“: "Р°", Т·: "С‡", Т›: "Рє", Т“: "Рі", Ті: "С…",
-  };
+  const DEFAULT_SUBJECTS = ["Бухгалтерский учёт", "Экономика", "Социология", "Программирование", "Математика", "Логика"];
+  const DEFAULT_CATEGORIES = ["Учебники", "Методички", "Презентации", "Таблицы", "Архивы"];
+  const FOLD = { ё: "е", ѐ: "е", ӣ: "и", ӯ: "у", ў: "у", ӱ: "у", ӳ: "у", ӑ: "а", ӓ: "а", ҷ: "ч", қ: "к", ғ: "г", ҳ: "х" };
+  const collator = new Intl.Collator("ru", { numeric: true, sensitivity: "base" });
   const collator = new Intl.Collator("ru", { numeric: true, sensitivity: "base" });
 
   const state = {
@@ -49,7 +47,7 @@
 
   const byId = (id) => document.getElementById(id);
   const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-  const errorText = (error) => (typeof error === "string" ? error : error?.message || "РќРµРёР·РІРµСЃС‚РЅР°СЏ РѕС€РёР±РєР°");
+  const errorText = (error) => (typeof error === "string" ? error : error?.message || "Неизвестная ошибка");
 
   function createElement(tag, className, text) {
     const element = document.createElement(tag);
@@ -135,7 +133,7 @@
     if (!list.some((item) => item.toLowerCase() === name.toLowerCase())) list.push(name);
     saveTaxonomy();
     renderFilters();
-    showBanner(kind === "subject" ? `РџСЂРµРґРјРµС‚ В«${name}В» РґРѕР±Р°РІР»РµРЅ` : `РљР°С‚РµРіРѕСЂРёСЏ В«${name}В» РґРѕР±Р°РІР»РµРЅР°`);
+    showBanner(kind === "subject" ? `Предмет «${name}» добавлен` : `Категория «${name}» добавлена`);
   }
 
   function toggleFavorite(book) {
@@ -436,9 +434,9 @@
 
   function openVideo(book) {
     ui.videoTitle.textContent = book.title;
-    ui.videoStatus.textContent = "Р—Р°РіСЂСѓР·РєР° РїРѕС‚РѕРєР° РІРёРґРµРѕвЂ¦";
-    ui.videoPlayer.onerror = () => { ui.videoStatus.textContent = "РќРµ СѓРґР°Р»РѕСЃСЊ РІРѕСЃРїСЂРѕРёР·РІРµСЃС‚Рё РІРёРґРµРѕ. РџСЂРѕРІРµСЂСЊС‚Рµ РёРЅС‚РµСЂРЅРµС‚ РёР»Рё СЃРєР°С‡Р°Р№С‚Рµ С„Р°Р№Р» РЅР° СѓСЃС‚СЂРѕР№СЃС‚РІРѕ."; };
-    ui.videoPlayer.onloadedmetadata = () => { ui.videoStatus.textContent = "Р’РёРґРµРѕСѓСЂРѕРє РіРѕС‚РѕРІ Рє РїСЂРѕСЃРјРѕС‚СЂСѓ"; };
+    ui.videoStatus.textContent = "Загрузка видеопотока…";
+    ui.videoStatus.textContent = "Загрузка видеопотока…";
+    ui.videoStatus.textContent = "Загрузка видеопотока…";
     ui.videoPlayer.pause();
     ui.videoPlayer.removeAttribute("src");
     ui.videoPlayer.src = book.downloadUrl || publicRawUrl(book.path);
@@ -448,13 +446,13 @@
 
   async function openText(book) {
     ui.textTitle.textContent = book.title;
-    ui.textBody.textContent = "РћС‚РєСЂС‹РІР°РµРј С‚РµРєСЃС‚вЂ¦";
+    ui.textBody.textContent = "Открываем текст…";
     ui.textDialog.showModal();
     try {
       const payload = await invoke("read_book", { bookId: book.id });
-      ui.textBody.textContent = new TextDecoder("utf-8").decode(bytesOf(payload));
+    ui.textBody.textContent = "Открываем текст…";
     } catch (error) {
-      ui.textBody.textContent = errorText(error);
+    ui.textBody.textContent = "Открываем текст…";
     }
   }
 
@@ -470,7 +468,7 @@
   async function openArchive(book) {
     state.pendingArchive = book;
     ui.archiveTitle.textContent = fileName(book);
-    ui.archiveHint.textContent = "Р§РёС‚Р°РµРј Р°СЂС…РёРІвЂ¦";
+    ui.archiveHint.textContent = "Читаем архив…";
     ui.archiveList.replaceChildren();
     ui.archiveExtract.hidden = false;
     ui.archiveDialog.showModal();
@@ -503,7 +501,7 @@
     const book = state.pendingArchive;
     if (!book) return;
     ui.archiveExtract.disabled = true;
-    ui.archiveHint.textContent = "Р Р°СЃРїР°РєРѕРІС‹РІР°РµРјвЂ¦";
+    ui.archiveHint.textContent = "Распаковываем…";
     try {
       showArchive(await invoke("extract_archive", { bookId: book.id }), true);
     } catch (error) {
@@ -668,7 +666,7 @@
     }
     const token = text("token");
     setAdminBusy(true);
-    formStatus("РџСЂРѕРІРµСЂСЏРµРј С„Р°Р№Р» Рё РѕС‚РїСЂР°РІР»СЏРµРј РµРіРѕ РІ GitHub. Р‘РѕР»СЊС€РёРµ С„Р°Р№Р»С‹ РїРµСЂРµРґР°СЋС‚СЃСЏ РїРѕС‚РѕРєРѕРј Р±РµР· Base64вЂ¦");
+    formStatus("Проверяем файл и отправляем его в GitHub. Большие файлы загружаются через GitHub Releases…");
     try {
       const draft = {
         title: text("title"), author: text("author"), subject: text("subject"),
@@ -701,7 +699,7 @@
       return;
     }
     state.pendingDelete = book;
-    ui.confirmText.textContent = `В«${book.title}В» Р±СѓРґРµС‚ СѓРґР°Р»С‘РЅ РёР· СЂРµРїРѕР·РёС‚РѕСЂРёСЏ Рё РёСЃС‡РµР·РЅРµС‚ Сѓ РІСЃРµС… СЃС‚СѓРґРµРЅС‚РѕРІ.`;
+    ui.confirmText.textContent = `«${book.title}» будет удалён из репозитория и исчезнет у всех студентов.`;
     ui.confirmDialog.showModal();
     ui.confirmCancel.focus();
   }
@@ -712,7 +710,7 @@
     const token = ui.bookForm.elements.namedItem("token").value.trim();
     ui.confirmDialog.close();
     setAdminBusy(true);
-    formStatus(`РЈРґР°Р»СЏРµРј В«${book.title}В»вЂ¦`);
+    formStatus(`Удаляем «${book.title}»…`);
     try {
       await invoke("delete_book", { password: state.password, token, bookId: book.id });
       setBooks(await invoke("get_library"));
