@@ -15,12 +15,10 @@
     pdf: "PDF", doc: "DOC", docx: "DOCX", xls: "XLS", xlsx: "XLSX", ppt: "PPT", pptx: "PPTX", txt: "TXT", zip: "ZIP", rar: "RAR", "7z": "7Z", tar: "TAR", gz: "GZ",
     mp4: "MP4 · ВИДЕО", m4v: "M4V · ВИДЕО", mov: "MOV · ВИДЕО", webm: "WEBM · ВИДЕО", mkv: "MKV · ВИДЕО", avi: "AVI · ВИДЕО", wmv: "WMV · ВИДЕО", flv: "FLV · ВИДЕО", "3gp": "3GP · ВИДЕО", mpeg: "MPEG · ВИДЕО", mpg: "MPG · ВИДЕО", ts: "TS · ВИДЕО",
     mp3: "MP3", m4a: "M4A", wav: "WAV", ogg: "OGG", flac: "FLAC", aac: "AAC", opus: "OPUS", aiff: "AIFF", mid: "MIDI", epub: "EPUB", mobi: "MOBI", azw3: "AZW3", rtf: "RTF", odt: "ODT", ods: "ODS", odp: "ODP", csv: "CSV", json: "JSON", md: "MD", html: "HTML", xml: "XML", jpg: "JPG", jpeg: "JPEG", png: "PNG", webp: "WEBP", gif: "GIF", bmp: "BMP", tif: "TIF", tiff: "TIFF", svg: "SVG", bz2: "BZ2", xz: "XZ", zst: "ZST",
-    mp3: "MP3", m4a: "M4A", wav: "WAV", ogg: "OGG", flac: "FLAC", aac: "AAC", opus: "OPUS", aiff: "AIFF", mid: "MIDI", epub: "EPUB", mobi: "MOBI", azw3: "AZW3", rtf: "RTF", odt: "ODT", ods: "ODS", odp: "ODP", csv: "CSV", json: "JSON", md: "MD", html: "HTML", xml: "XML", jpg: "JPG", jpeg: "JPEG", png: "PNG", webp: "WEBP", gif: "GIF", bmp: "BMP", tif: "TIF", tiff: "TIFF", svg: "SVG", bz2: "BZ2", xz: "XZ", zst: "ZST",
   };
   const DEFAULT_SUBJECTS = ["Бухгалтерский учёт", "Экономика", "Социология", "Программирование", "Математика", "Логика"];
   const DEFAULT_CATEGORIES = ["Учебники", "Методички", "Презентации", "Таблицы", "Архивы"];
   const FOLD = { ё: "е", ѐ: "е", ӣ: "и", ӯ: "у", ў: "у", ӱ: "у", ӳ: "у", ӑ: "а", ӓ: "а", ҷ: "ч", қ: "к", ғ: "г", ҳ: "х" };
-  const collator = new Intl.Collator("ru", { numeric: true, sensitivity: "base" });
   const collator = new Intl.Collator("ru", { numeric: true, sensitivity: "base" });
 
   const state = {
