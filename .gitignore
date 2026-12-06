@@ -1,0 +1,18 @@
+# Rust / Tauri build output
+/src-tauri/target/
+/src-tauri/gen/android/.gradle/
+/src-tauri/gen/android/**/build/
+
+# Android signing material and local secrets
+*.keystore
+*.jks
+keystore.properties
+.env
+.env.*
+!.env.example
+
+# Editor / OS files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
