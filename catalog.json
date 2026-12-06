@@ -1,3 +1,16 @@
 {
-  "books": []
+  "books": [
+    {
+      "addedAt": 1796586535,
+      "author": "",
+      "id": "books/Разное/mp4.mp4",
+      "number": null,
+      "path": "books/Разное/mp4.mp4",
+      "sha": "00a30085f7e7867e5312225d406aba740a3cb402",
+      "size": 115099,
+      "subject": "Разное",
+      "title": "mp4",
+      "year": null
+    }
+  ]
 }
