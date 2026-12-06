@@ -14,10 +14,6 @@
       document.querySelector('meta[name="theme-color"]').content = theme === "dark" ? "#0f172a" : "#dff1ff";
     } catch (error) {}
   </script>
-<<<<<<< HEAD
-=======
-  <script src="paymentService.js" defer></script>
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
   <script src="reader.js" defer></script>
   <script src="main.js" defer></script>
 </head>
@@ -59,11 +55,7 @@
   <main class="main">
     <section class="intro">
       <h1>Учебные материалы в одном месте</h1>
-<<<<<<< HEAD
       <p>Ищите материалы по предмету и названию, читайте книги, смотрите видеоуроки, скачивайте аудиоматериалы, документы и архивы. Вся библиотека доступна бесплатно.</p>
-=======
-      <p>Ищите по предмету и названию, читайте PDF и текст, скачивайте документы и архивы. Платные материалы открываются после оплаты.</p>
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
     </section>
 
     <section class="toolbar panel" aria-label="Поиск">
@@ -77,18 +69,6 @@
     <div class="layout">
       <aside class="filters panel" aria-label="Фильтры">
         <div class="filters__group">
-<<<<<<< HEAD
-=======
-          <p class="filters__label">Доступ</p>
-          <div class="chips" role="group" aria-label="Тип доступа">
-            <button class="chip" type="button" data-access="all" aria-pressed="true">Все</button>
-            <button class="chip" type="button" data-access="free" aria-pressed="false">Бесплатные</button>
-            <button class="chip" type="button" data-access="paid" aria-pressed="false">Платные</button>
-            <button class="chip" type="button" data-access="purchased" aria-pressed="false">Купленные</button>
-          </div>
-        </div>
-        <div class="filters__group">
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
           <p class="filters__label">Полка</p>
           <div class="chips" role="group" aria-label="Полка">
             <button class="chip" type="button" data-view="all" aria-pressed="true">Все</button>
@@ -130,31 +110,19 @@
           <div class="panel__head">
             <div>
               <h2 id="admin-title">Добавить материал</h2>
-<<<<<<< HEAD
               <p class="muted">Файл попадёт в общий каталог. Новые предметы и категории сохраняются на этом устройстве и публикуются вместе с материалом.</p>
-=======
-              <p class="muted">Файл попадёт в общий каталог. Новые предметы и категории сохраняются на этом устройстве и уезжают вместе с материалом.</p>
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
             </div>
             <button id="admin-exit" class="button" type="button">Выйти</button>
           </div>
           <form id="book-form" class="form">
             <label class="field field--wide"><span>Токен GitHub *</span><input name="token" type="password" required autocomplete="off"></label>
-<<<<<<< HEAD
             <div class="field field--wide"><span class="field__label">Учебный файл (до 2 ГиБ) *</span><button id="choose-upload-file" class="button" type="button">Выбрать файл</button><p id="upload-file-name" class="muted" aria-live="polite">Файл не выбран</p><small class="muted">Документы, PDF, книги, видео, аудио, изображения и архивы. Файлы больше 8 МиБ и видео хранятся через GitHub Releases.</small></div>
-=======
-            <label class="field field--wide"><span>Файл до 25 МБ *</span><input name="file" type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,.rar,.7z,.tar,.gz" required></label>
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
             <label class="field field--wide"><span>Обложка, до 180 КБ</span><input name="cover" type="file" accept="image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp"></label>
             <label class="field field--wide"><span>Название *</span><input name="title" required maxlength="70"></label>
             <label class="field"><span>Автор</span><input name="author" maxlength="35"></label>
             <label class="field"><span>Предмет</span><input name="subject" maxlength="40" list="subject-list"></label>
             <label class="field"><span>Категория</span><input name="category" maxlength="40" list="category-list"></label>
             <label class="field field--wide"><span>Описание</span><textarea name="description" maxlength="600" rows="3"></textarea></label>
-<<<<<<< HEAD
-=======
-            <label class="field"><span>Цена, TJS</span><input name="price" type="number" min="0" max="1000000" step="0.01" inputmode="decimal" placeholder="0 — бесплатно"></label>
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
             <label class="field"><span>Номер по порядку</span><input name="number" type="number" min="0" max="999" step="1" inputmode="numeric"></label>
             <label class="field"><span>Год</span><input name="year" type="number" min="1000" max="2100" step="1" inputmode="numeric"></label>
             <datalist id="subject-list"></datalist>
@@ -182,7 +150,6 @@
     <button id="banner-close" class="banner__close" type="button" aria-label="Закрыть уведомление">×</button>
   </div>
 
-<<<<<<< HEAD
   <dialog id="video-dialog" class="dialog dialog--wide" aria-labelledby="video-title">
     <div class="dialog__body">
       <div class="panel__head"><h2 id="video-title">Видеоурок</h2><button id="video-close" class="button" type="button">Закрыть</button></div>
@@ -191,8 +158,6 @@
     </div>
   </dialog>
 
-=======
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
   <dialog id="reader" class="reader" aria-labelledby="reader-title">
     <div class="reader__bar">
       <button id="reader-close" class="button" type="button">← Назад</button>
@@ -229,23 +194,6 @@
     </div>
   </dialog>
 
-<<<<<<< HEAD
-=======
-  <dialog id="pay-dialog" class="dialog dialog--wide" aria-labelledby="pay-title">
-    <form id="pay-form" class="dialog__body">
-      <h2 id="pay-title">Способ оплаты</h2>
-      <p id="pay-summary"></p>
-      <p class="muted">Режим проверки интерфейса: деньги не списываются, пока в paymentService.js не подключён API банка.</p>
-      <div id="pay-methods" class="pay-methods" role="radiogroup" aria-label="Способы оплаты"></div>
-      <p id="pay-status" class="form__status" role="status" hidden></p>
-      <div class="dialog__actions">
-        <button id="pay-cancel" class="button" type="button">Отмена</button>
-        <button id="pay-submit" class="button button--primary" type="submit">Подтвердить оплату</button>
-      </div>
-    </form>
-  </dialog>
-
->>>>>>> 74121e805ba7fa0c85c54c9b40aa5a59effd0988
   <dialog id="archive-dialog" class="dialog dialog--wide" aria-labelledby="archive-title">
     <div class="dialog__body">
       <h2 id="archive-title">Архив</h2>
