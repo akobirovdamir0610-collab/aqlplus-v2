@@ -35,6 +35,18 @@
       "subject": "Разное",
       "title": "d",
       "year": null
+    },
+    {
+      "addedAt": 1796843588,
+      "author": "",
+      "id": "books/Разное/dmrx.png",
+      "number": null,
+      "path": "books/Разное/dmrx.png",
+      "sha": "1a014b249b342ad8e6e6ff9f51539e4fdbf9661d",
+      "size": 1587912,
+      "subject": "Разное",
+      "title": "dmrx",
+      "year": null
     }
   ]
 }
